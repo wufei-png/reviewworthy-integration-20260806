@@ -1,0 +1,29 @@
+name: Reviewworthy published Action integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authoritative-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run published Reviewworthy Action with authoritative scope
+        uses: wufei-png/reviewworthy@v0.1.0-alpha
+        with:
+          packet: .reviewworthy/contribution.json
+          changed-files: src/example.py
+
+  unavailable-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run published Reviewworthy Action with unavailable scope
+        uses: wufei-png/reviewworthy@v0.1.0-alpha
+        with:
+          packet: .reviewworthy/contribution.json

@@ -1,0 +1,190 @@
+{
+  "ai_assistance": {
+    "disclosure": {
+      "human_confirmed": true,
+      "locations": [
+        "pr_body"
+      ],
+      "text": "AI assistance was reviewed by the contributor."
+    },
+    "stages": [
+      {
+        "human_verified": true,
+        "level": "assisted",
+        "name": "implementation"
+      },
+      {
+        "human_verified": true,
+        "level": "reviewed",
+        "name": "verification"
+      }
+    ],
+    "used": true
+  },
+  "basis": {
+    "kind": "issue",
+    "references": [
+      "https://github.com/example/project/issues/1"
+    ]
+  },
+  "contract": {
+    "alternatives": [
+      {
+        "option": "Refactor the caller",
+        "rejected_because": "Larger review surface."
+      }
+    ],
+    "approval": {
+      "human_confirmed": true,
+      "status": "approved"
+    },
+    "contract_version": "0.1",
+    "contribution_id": "contrib-test-001",
+    "design": "Guard the invalid input at the existing boundary.",
+    "invariants": [
+      "Existing callers keep their behavior."
+    ],
+    "max_diff_lines": 20,
+    "non_goals": [
+      "No unrelated refactor"
+    ],
+    "problem": "A reproducible test failure needs a narrow fix.",
+    "risks": [
+      "A caller may rely on the old exception path."
+    ],
+    "scope": {
+      "files": [
+        "src/example.py"
+      ]
+    },
+    "success_criteria": [
+      "The regression test passes."
+    ],
+    "validation_plan": [
+      "Run the focused unit test."
+    ]
+  },
+  "contribution_id": "contrib-test-001",
+  "diff": {
+    "additions": 3,
+    "changed_files": [
+      "src/example.py"
+    ],
+    "deletions": 1
+  },
+  "entry": {
+    "mode": "issue-backed",
+    "source": "https://github.com/example/project/issues/1"
+  },
+  "materials": {
+    "material_snapshot": "fd7d328b8327cb67db8e89ab259f16f1c9a31253c1c8faf96a9db030f83ecabf"
+  },
+  "narrative": {
+    "ai_disclosure": "AI assistance was reviewed by the contributor.",
+    "body": "## Why\nFixes the reported regression.\n\n## Testing\n`python -m unittest`",
+    "final_preview_confirmed": true,
+    "human_expression_required": false,
+    "title": "Fix invalid input handling"
+  },
+  "packet_version": "0.1",
+  "policy": {
+    "authoritative_claims": {
+      "disclosure_required": false
+    },
+    "conflicts": [],
+    "posture": "explicit"
+  },
+  "results": [
+    {
+      "evidence": [
+        "policy_check recorded"
+      ],
+      "node": "policy_check",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "contribution_basis recorded"
+      ],
+      "node": "contribution_basis",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "contribution_contract recorded"
+      ],
+      "node": "contribution_contract",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "implementation recorded"
+      ],
+      "node": "implementation",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "verification recorded"
+      ],
+      "node": "verification",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "understanding recorded"
+      ],
+      "node": "understanding",
+      "status": "passed"
+    },
+    {
+      "evidence": [
+        "narrative recorded"
+      ],
+      "node": "narrative",
+      "status": "passed"
+    }
+  ],
+  "review": {
+    "depth": "standard",
+    "hard_stops": [],
+    "signals": []
+  },
+  "understanding": {
+    "assessment": {
+      "answers": [
+        "The existing input boundary validates before the old path runs."
+      ],
+      "evidence": [
+        "The contributor answered a non-repeating question."
+      ],
+      "material_snapshot": "fd7d328b8327cb67db8e89ab259f16f1c9a31253c1c8faf96a9db030f83ecabf",
+      "questions": [
+        "What boundary protects the invariant?"
+      ],
+      "status": "passed"
+    },
+    "orientation": {
+      "evidence": [
+        "Orientation covered the material snapshot."
+      ],
+      "material_snapshot": "fd7d328b8327cb67db8e89ab259f16f1c9a31253c1c8faf96a9db030f83ecabf",
+      "status": "passed",
+      "summary": "The contract and evidence were explained.",
+      "topics": [
+        "contract",
+        "diff",
+        "verification",
+        "policy"
+      ]
+    }
+  },
+  "verification": {
+    "commands": [
+      "python -m unittest"
+    ],
+    "evidence": [
+      "exit 0"
+    ]
+  }
+}
